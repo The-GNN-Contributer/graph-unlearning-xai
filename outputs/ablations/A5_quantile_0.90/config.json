@@ -1,0 +1,91 @@
+{
+  "dataset": "cora",
+  "backbone": "gcn",
+  "granularity": "node",
+  "method": "retrain",
+  "explainer": "saliency",
+  "seed": 1001,
+  "forget_ratio": 0.05,
+  "num_layers": 2,
+  "scope_mode": "proposal",
+  "fixed_scope_hops": 2,
+  "proxy_hops": 2,
+  "mi_eval": true,
+  "compare_to_retrain": true,
+  "save_artifacts": true,
+  "debug": false,
+  "device": "auto",
+  "root_dir": "./data",
+  "output_dir": "outputs\\ablations\\A5_quantile_0.90",
+  "methods": [
+    "retrain",
+    "gnndelete",
+    "grapheraser",
+    "idea",
+    "agu"
+  ],
+  "datasets": [
+    "cora",
+    "citeseer",
+    "pubmed",
+    "cs",
+    "physics"
+  ],
+  "backbones": [
+    "gcn",
+    "gat",
+    "graphsage"
+  ],
+  "explainers": [
+    "saliency"
+  ],
+  "granularities": [
+    "node"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "training": {
+    "hidden_dim": 64,
+    "dropout": 0.5,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 100,
+    "patience": 20,
+    "heads": 4,
+    "l2_anchor_lambda": 0.001,
+    "fine_tune_epochs": 30,
+    "local_epochs": 25
+  },
+  "calibration": {
+    "num_retrains": 3,
+    "quantile": 0.9,
+    "dc_tolerance": 1e-08
+  },
+  "checkpoints": {
+    "enabled": true,
+    "root": "./checkpoints",
+    "overwrite": false
+  },
+  "official": {
+    "enabled": false,
+    "strict": false,
+    "launcher": "conda",
+    "repos_dir": "./external_repos",
+    "artifacts_dir": "./outputs/external_artifacts",
+    "use_official_for": [
+      "idea",
+      "agu"
+    ],
+    "gnndelete_repo_dirname": "GNNDelete",
+    "grapheraser_repo_dirname": "Graph-Unlearning",
+    "idea_repo_dirname": "IDEA",
+    "agu_repo_dirname": "AGU",
+    "env_gnndelete": "xgu-gnndelete",
+    "env_grapheraser": "xgu-grapheraser",
+    "env_idea": "xgu-idea",
+    "env_agu": "xgu-agu"
+  }
+}
